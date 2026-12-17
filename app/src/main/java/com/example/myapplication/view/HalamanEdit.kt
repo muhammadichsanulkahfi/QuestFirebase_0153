@@ -125,3 +125,60 @@ fun HalamanEdit(
         }
     }
 }
+
+
+
+
+
+
+package com.example.myapplication.viewmodel
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.myapplication.modeldata.Siswa
+import com.example.myapplication.repositori.RepositorySiswa
+import kotlinx.coroutines.launch
+
+sealed interface StatusUiSiswa {
+
+    data class Success(
+        val siswa: List<Siswa> = emptyList()
+    ) : StatusUiSiswa
+
+    object Error : StatusUiSiswa
+    object Loading : StatusUiSiswa
+}
+
+class HomeViewModel(
+    private val repositorySiswa: RepositorySiswa
+) : ViewModel() {
+
+    var statusUiSiswa: StatusUiSiswa by mutableStateOf(
+        StatusUiSiswa.Loading
+    )
+        private set
+
+    init {
+        loadSiswa()
+    }
+
+    fun loadSiswa() {
+        viewModelScope.launch {
+            statusUiSiswa = StatusUiSiswa.Loading
+
+            statusUiSiswa = try {
+                val daftarSiswa = repositorySiswa.getDataSiswa()
+                StatusUiSiswa.Success(daftarSiswa)
+            } catch (e: Exception) {
+                StatusUiSiswa.Error
+            }
+        }
+    }
+
+    fun refreshSiswa() {
+        loadSiswa()
+    }
+}
