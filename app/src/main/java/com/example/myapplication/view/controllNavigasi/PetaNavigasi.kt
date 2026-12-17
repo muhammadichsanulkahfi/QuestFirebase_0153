@@ -1,3 +1,4 @@
+
 package com.example.myapplication.view.controllNavigasi
 
 import androidx.compose.runtime.Composable
@@ -40,7 +41,7 @@ fun HostNavigasi(
                 },
                 navigateToItemUpdate = {
                     navController.navigate(
-                        "${DestinasiDetail.route}/${it}"
+                        "${DestinasiDetail.route}/$it"
                     )
                 }
             )
